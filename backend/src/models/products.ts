@@ -17,16 +17,23 @@ const productSchema = new mongoose.Schema<IProduct>({
   title: {
     type: String,
     unique: true,
-    required: true,
-    minlength: 2,
-    maxlength: 30,
+    required: [true, 'Поле "title" должно быть заполнено'],
+    minlength: [2, 'Минимальная длина поля "title" - 2'],
+    maxlength: [30, 'Максимальная длина поля "title" - 30'],
   },
   image: {
-    type: Object,
+    fileName: {
+      type: String,
+      required: [true, 'Поле "image.fileName" должно быть заполнено'],
+    },
+    originalName: {
+      type: String,
+      required: [true, 'Поле "image.originalName" должно быть заполнено'],
+    },
   },
   category: {
     type: String,
-    required: true,
+    required: [true, 'Поле "category" должно быть заполнено'],
   },
   description: {
     type: String,
@@ -36,6 +43,11 @@ const productSchema = new mongoose.Schema<IProduct>({
     type: Number,
     required: false,
     default: null,
+    min: [0, 'Поле "price" не может быть отрицательным'],
+    validate: {
+      validator: (value: number | null) => value === null || Number.isFinite(value),
+      message: 'Поле "price" должно содержать корректное число',
+    },
   },
 });
 
