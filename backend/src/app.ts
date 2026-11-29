@@ -19,6 +19,4 @@ app.use('/', productRouter);
 app.use('/', orderRouter);
 app.use(errorLogger);
 
-app.listen(PORT, () => {
-  console.log(`Сервер запущен на  порте ${PORT}`);
-});
+app.listen(PORT, () => {});
