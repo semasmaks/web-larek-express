@@ -49,6 +49,6 @@ const productSchema = new mongoose.Schema<IProduct>({
       message: 'Поле "price" должно содержать корректное число',
     },
   },
-});
+}, { versionKey: false });
 
 export default mongoose.model<IProduct>('product', productSchema);
